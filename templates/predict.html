@@ -1,0 +1,86 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<div class="hero_predict">
+<div class="container">
+<div class="row justify-content-center">
+<div class="col-md-6" style="padding-top:1%;">
+
+<div class="card p-4" style="background-color: rgba(0, 0, 0, 0.4); border: 10px; border: 1px solid cyan;">
+<h3 class="text-center mb-3" style="color: white;">Fraud Dection Form</h3>
+
+<form method="POST" action="/predict">
+<input class="form-control mb-3" name="Step" placeholder="Step" required style="background-color: rgb(0, 0, 0, 0.9);" id="inp">
+<input class="form-control mb-3" name="Type" placeholder="Type" required style="background-color: rgb(0, 0, 0, 0.9);" id="inp">
+<input class="form-control mb-3" name="Amount" placeholder="Amount" required style="background-color: rgb(0, 0, 0, 0.9);" id="inp">
+<input class="form-control mb-3" name="OldbalanceOrg" placeholder="Old Balance Org" required style="background-color: rgb(0, 0, 0, 0.9);" id="inp">
+<input class="form-control mb-3" name="NewbalanceOrig" placeholder="New Balance Orig" required style="background-color: rgb(0, 0, 0, 0.9);" id="inp">
+<input class="form-control mb-3" name="OldbalanceDest" placeholder="Old Balance Dest" required style="background-color: rgb(0, 0, 0, 0.9);" id="inp">
+<input class="form-control mb-3" name="NewbalanceDest" placeholder="New Balance Dest" required style="background-color: rgb(0, 0, 0, 0.9);" id="inp">
+
+<button class="btn btn-primary w-100">Detect</button>
+</form>
+
+</div>
+</div>
+</div>
+</div>
+
+
+    </div>
+<!-- RESULT POPUP -->
+{% if prediction %}
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+    var myModal = new bootstrap.Modal(document.getElementById('resultModal'));
+    myModal.show();
+});
+</script>
+{% endif %}
+
+
+{% if prediction %}
+<div class="modal fade" id="resultModal" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered">
+<div class="modal-content text-center">
+
+<div class="modal-header bg-success text-white">
+<h5 class="modal-title">Payment Result</h5>
+<button class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+
+
+<div class="modal-body">
+
+    <div class="modal-body text-center">
+
+{% if prediction == "Not a Fraud Payment" %}
+    <div class="success-circle mb-3">
+        <i class="bi bi-check-lg"></i>
+    </div>
+{% else %}
+    <div class="danger-circle mb-3">
+        <i class="bi bi-exclamation-lg"></i>
+    </div>
+{% endif %}
+
+<h3>{{ prediction }}</h3>
+
+</div>
+
+<div class="modal-footer">
+<button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+</div>
+
+</div>
+</div>
+</div>
+
+<script>
+var myModal = new bootstrap.Modal(document.getElementById('resultModal'));
+window.onload = function(){ myModal.show(); };
+</script>
+{% endif %}
+
+{% endblock %}

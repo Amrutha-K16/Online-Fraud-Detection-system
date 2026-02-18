@@ -1,0 +1,23 @@
+
+
+{% extends "base.html" %}
+{% block content %}
+
+<div class="hero">
+<div class="overlay">
+<div>
+<h1 style="padding:10px;" class="gt" id="tle" style="text-shadow: -1px -1px 0 #000, 1px -1px 0 #000,
+          -1px 1px 0 #000, 1px 1px 0 #000; color: white;">Online Payment <br> Fraud Detection System</h1>
+<p class='p' style="padding:10px;text-align:justify;">This application uses machine learning techniques to analyze transaction data and identify potentially fraudulent payments in real time.
+It applies an optimized XGBoost model to evaluate transaction patterns and classify them as Fraud or Legitimate with high accuracy.
+The system helps financial platforms improve payment security, reduce financial losses, and enhance user trust through intelligent automated detection.</p>
+<a href="/predict_page" class="btn btn-light btn-lg custom-btn" style="border:1px solid white; 
+background-color: rgba(255, 255, 255, 0.6); border-radius: 5px; padding:5px; border: 1px solid black; color:bule;">Check Transaction</a>
+</div>
+
+
+</div>
+
+</div>
+
+{% endblock %}
